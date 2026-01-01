@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GET KEY PANEL // ULTIMATE CONTROL</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --panel: #0f0f12;
+            --accent: #00ff9d; /* Warna Hijau Hacker */
+            --danger: #ff3333;
+            --text: #ffffff;
+            --border: #333;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: linear-gradient(rgba(0, 255, 157, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 255, 157, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* CONTAINER UTAMA */
+        .main-container {
+            width: 450px;
+            background: var(--panel);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h1 { margin: 0; color: var(--accent); font-size: 24px; text-transform: uppercase; letter-spacing: 2px; }
+        .header p { color: #888; font-size: 12px; margin-top: 5px; }
+
+        /* INPUTS & BUTTONS */
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { font-size: 12px; color: #aaa; display: block; margin-bottom: 5px; }
+        
+        input, textarea, select {
+            width: 100%; padding: 12px; background: #1a1a1a; border: 1px solid var(--border);
+            color: white; border-radius: 5px; box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 10px rgba(0, 255, 157, 0.2); }
+
+        .btn {
+            width: 100%; padding: 12px; border: none; border-radius: 5px;
+            font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,255,157,0.4); }
+        
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: #888; margin-top: 5px; }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* TABS */
+        .tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+        .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; color: #666; font-size: 14px; }
+        .tab.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+        /* HIDDEN SECTIONS */
+        .hidden { display: none; }
+
+        /* CONSOLE */
+        .console {
+            background: #000; padding: 10px; height: 100px; overflow-y: auto;
+            border: 1px solid #333; margin-top: 20px; font-family: monospace; font-size: 11px;
+            color: #0f0; text-align: left;
+        }
+        .log { margin-bottom: 2px; border-bottom: 1px solid #111; }
+
+        /* KEY BOX */
+        .key-result {
+            margin-top: 15px; padding: 15px; background: rgba(0, 255, 157, 0.1);
+            border: 1px dashed var(--accent); color: var(--accent); text-align: center;
+            font-family: monospace; cursor: pointer; display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="header">
+        <h1>GET KEY PANEL <i class="fas fa-bolt"></i></h1>
+        <p>SECURE CLOUD CONTROL V6</p>
+    </div>
+
+    <div id="menu-home">
+        <div class="tabs">
+            <div class="tab active" onclick="switchHome('getkey')">GET KEY</div>
+            <div class="tab" onclick="switchHome('login')">OWNER LOGIN</div>
+        </div>
+
+        <div id="sec-getkey">
+            <div class="input-group">
+                <label>Roblox Username</label>
+                <input type="text" id="key-user" placeholder="Masukkan Username...">
+            </div>
+            <button class="btn btn-primary" onclick="generateKey()">GENERATE ACCESS KEY</button>
+            <div id="key-display" class="key-result" onclick="copyKey()" title="Click to Copy"></div>
+        </div>
+
+        <div id="sec-login" class="hidden">
+            <div class="input-group">
+                <label>Admin Username</label>
+                <input type="text" id="adm-user" placeholder="Username">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="adm-pass" placeholder="Password">
+            </div>
+            <button class="btn btn-danger" onclick="loginSystem()">MASUK CONTROL PANEL</button>
+        </div>
+    </div>
+
+    <div id="menu-panel" class="hidden">
+        <div class="tabs">
+            <div class="tab active" onclick="switchPanel('config')">SETTINGS</div>
+            <div class="tab" onclick="switchPanel('black')">BLACKLIST</div>
+        </div>
+
+        <div id="pan-config">
+            <div class="input-group" style="display:flex; justify-content:space-between; align-items:center; background:#222; padding:10px; border-radius:5px;">
+                <span style="color:var(--danger); font-weight:bold;">MAINTENANCE MODE</span>
+                <input type="checkbox" id="set-maint" style="width:20px; height:20px;">
+            </div>
+            <div class="input-group">
+                <label>Maintenance Message</label>
+                <input type="text" id="set-msg">
+            </div>
+            <div style="display:flex; gap:10px;">
+                <div class="input-group">
+                    <label>Max KG</label>
+                    <input type="number" id="set-kg">
+                </div>
+                <div class="input-group">
+                    <label>Cooldown (s)</label>
+                    <input type="number" id="set-cd" step="0.1">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveConfig()">UPDATE CONFIGURATION</button>
+        </div>
+
+        <div id="pan-black" class="hidden">
+            <label>Banned User IDs (Pisahkan dengan koma)</label>
+            <textarea id="set-blacklist" rows="5" placeholder="1234567, 89101112"></textarea>
+            <button class="btn btn-danger" onclick="saveBlacklist()">SAVE BLACKLIST</button>
+        </div>
+
+        <div class="console" id="owner-console">
+            <div class="log">> Panel ready. Waiting for input...</div>
+        </div>
+
+        <button class="btn btn-outline" onclick="location.reload()">LOGOUT</button>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // ⚙️ KONFIGURASI GITHUB (WAJIB DIISI)
+    // ==========================================
+    const GITHUB_CONFIG = {
+        TOKEN: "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", // Masukkan Token GitHub (Classic)
+        USER: "danzzy1we",                  // Username GitHub
+        REPO: "ScriptHub",                        // Nama Repository
+        BRANCH: "main"                                 // Biasanya main atau master
+    };
+
+    // --- LOGIC UI ---
+    function switchHome(mode) {
+        document.getElementById('sec-getkey').classList.add('hidden');
+        document.getElementById('sec-login').classList.add('hidden');
+        document.querySelectorAll('#menu-home .tab').forEach(t => t.classList.remove('active'));
+        
+        document.getElementById('sec-' + mode).classList.remove('hidden');
+        event.target.classList.add('active');
+    }
+
+    function switchPanel(mode) {
+        document.getElementById('pan-config').classList.add('hidden');
+        document.getElementById('pan-black').classList.add('hidden');
+        document.querySelectorAll('#menu-panel .tab').forEach(t => t.classList.remove('active'));
+
+        document.getElementById('pan-' + mode).classList.remove('hidden');
+        event.target.classList.add('active');
+    }
+
+    function logConsole(msg) {
+        const c = document.getElementById('owner-console');
+        const time = new Date().toLocaleTimeString();
+        c.innerHTML = `<div class="log"><span style="color:#888">[${time}]</span> ${msg}</div>` + c.innerHTML;
+    }
+
+    // --- LOGIC GET KEY (Tetap seperti semula) ---
+    function generateKey() {
+        const u = document.getElementById('key-user').value;
+        if(!u) return alert("Masukkan Username!");
+        
+        // Simple Hash logic
+        let hash = 0;
+        for (let i = 0; i < u.length; i++) hash = (hash * 32) - hash + u.charCodeAt(i);
+        const key = "KEY-" + Math.abs(hash).toString(16).toUpperCase() + "-KEY";
+        
+        const d = document.getElementById('key-display');
+        d.innerText = key;
+        d.style.display = 'block';
+    }
+
+    function copyKey() {
+        navigator.clipboard.writeText(document.getElementById('key-display').innerText);
+        alert("Key Copied!");
+    }
+
+    // --- LOGIC GITHUB API ---
+    async function fetchGitHub(file) {
+        const url = `https://api.github.com/repos/${GITHUB_CONFIG.USER}/${GITHUB_CONFIG.REPO}/contents/${file}`;
+        const res = await fetch(url, { headers: { 'Authorization': `token ${GITHUB_CONFIG.TOKEN}` } });
+        if(!res.ok) throw new Error("Gagal connect GitHub");
+        const data = await res.json();
+        return { 
+            content: JSON.parse(atob(data.content)), 
+            sha: data.sha 
+        };
+    }
+
+    async function updateGitHub(file, content, sha, msg) {
+        const url = `https://api.github.com/repos/${GITHUB_CONFIG.USER}/${GITHUB_CONFIG.REPO}/contents/${file}`;
+        await fetch(url, {
+            method: 'PUT',
+            headers: { 
+                'Authorization': `token ${GITHUB_CONFIG.TOKEN}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                message: msg,
+                content: btoa(JSON.stringify(content, null, 4)),
+                sha: sha
+            })
+        });
+    }
+
+    // --- LOGIN SYSTEM ---
+    async function loginSystem() {
+        const u = document.getElementById('adm-user').value;
+        const p = document.getElementById('adm-pass').value;
+        const btn = document.querySelector('#sec-login .btn');
+
+        btn.innerText = "CHECKING...";
+        
+        try {
+            const data = await fetchGitHub('admin.json');
+            const creds = data.content;
+
+            if(u === creds.user && p === creds.pass) {
+                logConsole(`Login succesful as ${u}`);
+                document.getElementById('menu-home').classList.add('hidden');
+                document.getElementById('menu-panel').classList.remove('hidden');
+                loadConfigData(); // Load data saat berhasil login
+            } else {
+                alert("Username / Password Salah!");
+                btn.innerText = "MASUK CONTROL PANEL";
+            }
+        } catch (e) {
+            alert("Error: Cek Konfigurasi GitHub di script!");
+            console.error(e);
+            btn.innerText = "MASUK CONTROL PANEL";
+        }
+    }
+
+    // --- PANEL FUNCTIONS ---
+    async function loadConfigData() {
+        logConsole("Fetching Config & Blacklist from Cloud...");
+        
+        // Load Config
+        const cfg = await fetchGitHub('config.json');
+        document.getElementById('set-maint').checked = cfg.content.maintenance;
+        document.getElementById('set-msg').value = cfg.content.message;
+        document.getElementById('set-kg').value = cfg.content.max_kg;
+        document.getElementById('set-cd').value = cfg.content.cooldown;
+
+        // Load Blacklist
+        const blk = await fetchGitHub('blacklist.json');
+        document.getElementById('set-blacklist').value = blk.content.join(', ');
+        
+        logConsole("Data Loaded.");
+    }
+
+    async function saveConfig() {
+        logConsole("Updating Config...");
+        try {
+            // Get SHA first
+            const oldData = await fetchGitHub('config.json');
+            
+            const newContent = {
+                maintenance: document.getElementById('set-maint').checked,
+                message: document.getElementById('set-msg').value,
+                max_kg: parseInt(document.getElementById('set-kg').value),
+                cooldown: parseFloat(document.getElementById('set-cd').value)
+            };
+
+            await updateGitHub('config.json', newContent, oldData.sha, "Update Config via Web");
+            logConsole("Config Updated Successfully!");
+            alert("Settings Saved!");
+        } catch(e) {
+            logConsole("Error updating config.");
+        }
+    }
+
+    async function saveBlacklist() {
+        logConsole("Updating Blacklist...");
+        try {
+            const oldData = await fetchGitHub('blacklist.json');
+            
+            const raw = document.getElementById('set-blacklist').value;
+            const arr = raw.split(',').map(x => x.trim()).filter(x => x !== "");
+
+            await updateGitHub('blacklist.json', arr, oldData.sha, "Update Blacklist via Web");
+            logConsole("Blacklist Updated!");
+            alert("Blacklist Saved!");
+        } catch(e) {
+            logConsole("Error updating blacklist.");
+        }
+    }
+</script>
+
+</body>
+</html>
